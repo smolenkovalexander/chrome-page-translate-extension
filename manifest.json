@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "One-Click Page Translate",
+  "version": "1.0",
+  "description": "Перевод текста страницы одним кликом туда/обратно — включая контент, который пропускает встроенный переводчик Chrome (Slate/editable). Движок: бесплатный Google Translate, без LLM.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
